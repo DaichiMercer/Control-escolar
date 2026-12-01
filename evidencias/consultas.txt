@@ -1,0 +1,32 @@
+?- materia_aprobada(ana, programacion).
+true.
+
+?- sin_prerrequisitos(programacion).
+true.
+
+?- cumple_prerrequisito(ana, inteligencia_artificial).
+false.
+
+?- puede_cursar(ana, Materia).
+['Materia'=estructuras]
+
+?- conflicto(programacion, inteligencia_artificial).
+true.
+
+?- creditos_aprobados(carlos, Total).
+['Total'=16]
+
+?- recomendar(laura, Materia).
+['Materia'=vision_artificial]
+
+?- findall(Alumno-Materia, recomendar(Alumno, Materia), Pares).
+['Alumno'=_7438,'Materia'=_7450,'Pares'=[ana-estructuras,carlos-inteligencia_artificial,laura-vision_artificial]]
+
+?- aprobada(Alumno, programacion, Nota), Nota >= 9.
+['Alumno'=carlos,'Nota'=9]
+['Alumno'=laura,'Nota'=10]
+
+?- alumno(Alumno, _), creditos_aprobados(Alumno, Total), Total >= 16.
+['Alumno'=carlos,'Total'=16]
+['Alumno'=laura,'Total'=24]
+
